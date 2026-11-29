@@ -46,6 +46,8 @@ export const BACKUP_KEYS = [
   "reduceAnimations",
   "librarySort",
   "historyEnabled",
+  // CRT display (aspect, crop/pan, overscan, UI positions)
+  "crtDisplay",
   // TMDB metadata language (e.g. "de-DE")
   "tmdbLang",
   // Notification preferences

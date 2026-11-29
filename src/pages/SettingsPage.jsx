@@ -21,6 +21,7 @@ import { SUBTITLE_LANGUAGES } from "../utils/subtitles";
 import { DEFAULT_INVIDIOUS_BASE } from "../components/TrailerModal";
 import { RATING_COUNTRIES } from "../utils/ageRating";
 import { WarningIcon } from "../components/Icons";
+import { CrtDisplaySection } from "../components/CrtDisplayControls";
 import {
   checkForUpdatesWithFallback,
   UPDATE_SOURCES,
@@ -117,7 +118,6 @@ function SettingsSelect({ value, onChange, options, style }) {
             background: "var(--surface3)",
             border: "1px solid var(--border)",
             borderRadius: 10,
-            boxShadow: "0 12px 40px rgba(0,0,0,0.55)",
             minWidth: "100%",
             maxHeight: 280,
             overflowY: "auto",
@@ -187,7 +187,6 @@ function ResetConfirmDialog({ onConfirm, onCancel }) {
         inset: 0,
         zIndex: 1000,
         background: "rgba(0,0,0,0.75)",
-        backdropFilter: "blur(6px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -201,7 +200,6 @@ function ResetConfirmDialog({ onConfirm, onCancel }) {
           padding: "36px 40px",
           maxWidth: 460,
           width: "90%",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
         }}
       >
         {/* Warning icon */}
@@ -295,7 +293,6 @@ function ConfirmDialog({
         inset: 0,
         zIndex: 1000,
         background: "rgba(0,0,0,0.75)",
-        backdropFilter: "blur(6px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -309,7 +306,6 @@ function ConfirmDialog({
           padding: "36px 40px",
           maxWidth: 460,
           width: "90%",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
         }}
       >
         <div
@@ -407,7 +403,6 @@ function Toggle({ value, onChange, title }) {
           background: "#fff",
           borderRadius: "50%",
           transition: "left 0.2s",
-          boxShadow: "0 1px 3px rgba(0,0,0,0.3)",
         }}
       />
     </button>
@@ -1298,9 +1293,6 @@ function AppearanceSection() {
   const [accent, setAccent] = useState(
     () => storage.get(STORAGE_KEYS.ACCENT_COLOR) || "red",
   );
-  const [fontSize, setFontSize] = useState(
-    () => storage.get(STORAGE_KEYS.FONT_SIZE) || "normal",
-  );
   const [compact, setCompact] = useState(
     () => !!storage.get(STORAGE_KEYS.COMPACT_MODE),
   );
@@ -1363,7 +1355,6 @@ function AppearanceSection() {
   const handleSave = () => {
     storage.set(STORAGE_KEYS.ACCENT_COLOR, accent);
     storage.set(STORAGE_KEYS.ACCENT_IN_PLAYER, accentInPlayer);
-    storage.set(STORAGE_KEYS.FONT_SIZE, fontSize);
     storage.set(STORAGE_KEYS.COMPACT_MODE, compact ? 1 : 0);
     storage.set(STORAGE_KEYS.REDUCE_ANIMATIONS, noAnim ? 1 : 0);
     storage.set(STORAGE_KEYS.GAMEPAD_ENABLED, gamepadEnabled);
@@ -1375,9 +1366,6 @@ function AppearanceSection() {
     // Apply immediately
     applyAccentColor(accent);
     applyTheme(theme, theme === "custom" ? customVars : null);
-    const zoomMap = { sm: 0.85, normal: 1, lg: 1.15 };
-    if (window.electron?.setZoomFactor)
-      window.electron.setZoomFactor(zoomMap[fontSize] ?? 1);
     document.body.classList.toggle("compact-mode", compact);
     document.body.classList.toggle("no-anim", noAnim);
     // Mark as saved so the cleanup effect doesn't revert
@@ -1603,8 +1591,6 @@ function AppearanceSection() {
                 outline: accent === p.id ? `2px solid ${p.color}` : "none",
                 outlineOffset: 2,
                 cursor: "pointer",
-                transition: "transform 0.15s",
-                transform: accent === p.id ? "scale(1.15)" : "scale(1)",
                 flexShrink: 0,
               }}
             />
@@ -1635,41 +1621,6 @@ function AppearanceSection() {
               {t("settings.appearance.accentInPlayerDesc")}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Font Size */}
-      <div style={{ marginBottom: 24 }}>
-        <div
-          style={{
-            fontSize: 13,
-            fontWeight: 600,
-            color: "var(--text2)",
-            marginBottom: 10,
-          }}
-        >
-          {t("settings.appearance.fontSize")}
-        </div>
-        <div style={{ display: "flex", gap: 8 }}>
-          {[
-            { id: "sm", label: t("settings.appearance.fontSmall") },
-            { id: "normal", label: t("settings.appearance.fontNormal") },
-            { id: "lg", label: t("settings.appearance.fontLarge") },
-          ].map((o) => (
-            <button
-              key={o.id}
-              onClick={() => setFontSize(o.id)}
-              className={
-                fontSize === o.id ? "btn btn-primary" : "btn btn-ghost"
-              }
-              style={{
-                padding: "7px 18px",
-                fontSize: o.id === "sm" ? 12 : o.id === "lg" ? 16 : 14,
-              }}
-            >
-              {o.label}
-            </button>
-          ))}
         </div>
       </div>
 
@@ -2791,6 +2742,14 @@ const SECTION_NAV = [
       "theme",
       "rows",
       "hero",
+      "crt",
+      "overscan",
+      "safe area",
+      "4:3",
+      "aspect",
+      "crop",
+      "pixel",
+      "scaling",
     ],
   },
   {
@@ -3068,7 +3027,6 @@ function SettingsTopBar({ sectionRefs, contentRef }) {
         background: "var(--bg, #141414)",
         borderBottom: "1px solid var(--border)",
         padding: "0 48px",
-        backdropFilter: "blur(12px)",
       }}
     >
       <div
@@ -3386,7 +3344,6 @@ function SettingsTopBar({ sectionRefs, contentRef }) {
                 background: "var(--surface3)",
                 border: "1px solid var(--border)",
                 borderRadius: 12,
-                boxShadow: "0 20px 60px rgba(0,0,0,0.55)",
                 minWidth: 230,
                 padding: 6,
               }}
@@ -4452,6 +4409,8 @@ export default function SettingsPage({
           <StartPageSection />
           <Divider />
           <AppearanceSection />
+          <Divider />
+          <CrtDisplaySection />
         </div>
 
         {/* ══════════════════════════════════════════════════════════════════ */}

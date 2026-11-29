@@ -9,7 +9,6 @@ export const ACCENT_PRESETS = [
     color: "#e50914",
     color2: "#ff1a24",
     dim: "rgba(229,9,20,0.15)",
-    glow: "0 0 30px rgba(229,9,20,0.3)",
   },
   {
     id: "blue",
@@ -17,7 +16,6 @@ export const ACCENT_PRESETS = [
     color: "#2563eb",
     color2: "#3b82f6",
     dim: "rgba(37,99,235,0.15)",
-    glow: "0 0 30px rgba(37,99,235,0.3)",
   },
   {
     id: "purple",
@@ -25,7 +23,6 @@ export const ACCENT_PRESETS = [
     color: "#7c3aed",
     color2: "#8b5cf6",
     dim: "rgba(124,58,237,0.15)",
-    glow: "0 0 30px rgba(124,58,237,0.3)",
   },
   {
     id: "green",
@@ -33,7 +30,6 @@ export const ACCENT_PRESETS = [
     color: "#059669",
     color2: "#10b981",
     dim: "rgba(5,150,105,0.15)",
-    glow: "0 0 30px rgba(5,150,105,0.3)",
   },
   {
     id: "orange",
@@ -41,7 +37,6 @@ export const ACCENT_PRESETS = [
     color: "#d97706",
     color2: "#f59e0b",
     dim: "rgba(217,119,6,0.15)",
-    glow: "0 0 30px rgba(217,119,6,0.3)",
   },
   {
     id: "pink",
@@ -49,7 +44,6 @@ export const ACCENT_PRESETS = [
     color: "#db2777",
     color2: "#ec4899",
     dim: "rgba(219,39,119,0.15)",
-    glow: "0 0 30px rgba(219,39,119,0.3)",
   },
 ];
 
@@ -60,7 +54,8 @@ export function applyAccentColor(presetId) {
   root.style.setProperty("--red", preset.color);
   root.style.setProperty("--red2", preset.color2);
   root.style.setProperty("--red-dim", preset.dim);
-  root.style.setProperty("--red-glow", preset.glow);
+  // Hard 1px ring instead of a soft glow (stays crisp on CRTs)
+  root.style.setProperty("--red-glow", `0 0 0 1px ${preset.color}`);
 }
 
 // ── Theme presets ─────────────────────────────────────────────────────────────

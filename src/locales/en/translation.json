@@ -5,6 +5,54 @@
     "movie": "Movie",
     "series": "Series"
   },
+  "crt": {
+    "title": "CRT & Display",
+    "playerButton": "Display (4:3, crop, safe area)",
+    "pictureTitle": "Picture",
+    "aspectLabel": "Player aspect ratio",
+    "aspectAuto": "Default (16:9)",
+    "aspect43": "4:3",
+    "fitLabel": "Picture fit",
+    "fitContain": "Fit (letterbox)",
+    "fitCover": "Fill (crop, no stretch)",
+    "zoom": "Zoom",
+    "panX": "Pan horizontal",
+    "panY": "Pan vertical",
+    "resetPicture": "Reset picture",
+    "fallbackNote": "This source does not expose its video for direct cropping, so the whole player surface (including its own controls) is scaled instead.",
+    "overscanTitle": "Overscan / safe area",
+    "overscanHint": "Pulls the whole interface in from the screen edges that a CRT cuts off. Values are in pixels; presets are calculated from the current window size.",
+    "preset": {
+      "off": "Off",
+      "action": "3.5 % action-safe",
+      "title": "5 % title-safe",
+      "heavy": "7.5 %"
+    },
+    "side": {
+      "top": "Top",
+      "right": "Right",
+      "bottom": "Bottom",
+      "left": "Left"
+    },
+    "safeVideo": "Keep the fullscreen picture and player controls inside the safe area",
+    "resetOverscan": "Reset overscan",
+    "layoutTitle": "Movable player buttons",
+    "layoutHint": "Offsets in pixels from the default position (positive = right / down). You can also drag the buttons on the player with Display › Move UI.",
+    "dragHint": "Press \"Move UI\", then drag the player buttons to where you want them.",
+    "moveUi": "Move UI",
+    "doneMoving": "Done",
+    "resetLayout": "Reset to Default",
+    "slot": {
+      "controls": "Source / sub-dub / ads / pop-out",
+      "display": "Display button",
+      "download": "Download button"
+    },
+    "pixelTitle": "Pixel-aligned rendering",
+    "zoomLocked": "The interface is always rendered at 100 % zoom (no pinch, Ctrl+scroll or Ctrl +/- zoom) so text and borders stay on whole pixels.",
+    "forceDpr1": "Force 1:1 device pixels (ignore OS display scaling)",
+    "forceDpr1Hint": "Overrides OS / display DPI scaling. Takes effect after a restart.",
+    "restartNow": "Restart now"
+  },
   "sidebar": {
     "back": "Back (Ctrl+Z)",
     "search": "Search  (⌘F)",

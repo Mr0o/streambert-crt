@@ -13,6 +13,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import KeyboardShortcutsModal from "./components/KeyboardShortcutsModal";
 import WindowTitlebar from "./components/WindowTitlebar";
 import { storage, secureStorage, STORAGE_KEYS } from "./utils/storage";
+import { initCrtDisplay } from "./utils/crtDisplayStore";
 import {
   applyAccentColor,
   applyTheme,
@@ -636,14 +637,11 @@ export default function App() {
     const theme = storage.get(STORAGE_KEYS.THEME) || "dark";
     const customVars = storage.get(STORAGE_KEYS.CUSTOM_THEME_VARS) || null;
     applyTheme(theme, customVars);
-    // Font size
-    const font = storage.get(STORAGE_KEYS.FONT_SIZE) || "normal";
-    const zoomMap = { sm: 0.85, normal: 1, lg: 1.15 };
-    const factor = zoomMap[font] ?? 1;
-    if (window.electron?.setZoomFactor) window.electron.setZoomFactor(factor);
     // Compact mode
     const compact = !!storage.get(STORAGE_KEYS.COMPACT_MODE);
     document.body.classList.toggle("compact-mode", compact);
+    // CRT display: overscan margins, UI positions, 4:3 stage geometry
+    initCrtDisplay();
     // Reduce animations
     const noAnim = !!storage.get(STORAGE_KEYS.REDUCE_ANIMATIONS);
     document.body.classList.toggle("no-anim", noAnim);
@@ -1183,13 +1181,12 @@ export default function App() {
               right: 0,
               zIndex: 9999,
               background: "rgba(229,9,20,0.92)",
-              backdropFilter: "blur(8px)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               gap: 16,
               padding: "10px 24px",
-              boxShadow: "0 2px 16px rgba(0,0,0,0.4)",
+              borderBottom: "1px solid rgba(0,0,0,0.4)",
               fontSize: 14,
               fontWeight: 500,
               color: "#fff",
@@ -1250,7 +1247,6 @@ export default function App() {
               background: "var(--surface2)",
               border: "1px solid var(--border)",
               borderRadius: "var(--radius)",
-              boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
               animation: "slideUp 0.3s ease",
               minWidth: 260,
               maxWidth: 400,

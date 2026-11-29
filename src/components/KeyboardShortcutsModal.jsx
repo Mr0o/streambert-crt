@@ -20,7 +20,6 @@ export default function KeyboardShortcutsModal({ onClose }) {
         inset: 0,
         zIndex: 5000,
         background: "rgba(0,0,0,0.72)",
-        backdropFilter: "blur(8px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -36,10 +35,9 @@ export default function KeyboardShortcutsModal({ onClose }) {
           maxWidth: 480,
           width: "90%",
           // Fixed height cap
-          maxHeight: "85vh",
+          maxHeight: "calc(100% - 72px)",
           display: "flex",
           flexDirection: "column",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
           overflow: "hidden",
         }}
       >

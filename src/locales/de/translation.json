@@ -5,6 +5,54 @@
     "movie": "",
     "series": ""
   },
+  "crt": {
+    "title": "CRT & Anzeige",
+    "playerButton": "Anzeige (4:3, Zuschnitt, sicherer Bereich)",
+    "pictureTitle": "Bild",
+    "aspectLabel": "Seitenverhältnis des Players",
+    "aspectAuto": "Standard (16:9)",
+    "aspect43": "4:3",
+    "fitLabel": "Bildanpassung",
+    "fitContain": "Einpassen (Balken)",
+    "fitCover": "Füllen (Zuschnitt, ohne Verzerrung)",
+    "zoom": "Zoom",
+    "panX": "Horizontal verschieben",
+    "panY": "Vertikal verschieben",
+    "resetPicture": "Bild zurücksetzen",
+    "fallbackNote": "Diese Quelle gibt ihr Video nicht zum direkten Zuschneiden frei, daher wird stattdessen die gesamte Playerfläche (inklusive eigener Steuerelemente) skaliert.",
+    "overscanTitle": "Overscan / sicherer Bereich",
+    "overscanHint": "Zieht die gesamte Oberfläche von den Bildschirmrändern zurück, die eine Röhre abschneidet. Werte in Pixeln; Voreinstellungen werden aus der aktuellen Fenstergröße berechnet.",
+    "preset": {
+      "off": "Aus",
+      "action": "3,5 % Action-Safe",
+      "title": "5 % Title-Safe",
+      "heavy": "7,5 %"
+    },
+    "side": {
+      "top": "Oben",
+      "right": "Rechts",
+      "bottom": "Unten",
+      "left": "Links"
+    },
+    "safeVideo": "Vollbildbild und Player-Steuerung im sicheren Bereich halten",
+    "resetOverscan": "Overscan zurücksetzen",
+    "layoutTitle": "Verschiebbare Player-Schaltflächen",
+    "layoutHint": "Versatz in Pixeln zur Standardposition (positiv = rechts / unten). Die Schaltflächen lassen sich auch im Player über Anzeige › UI verschieben ziehen.",
+    "dragHint": "„UI verschieben“ drücken und die Player-Schaltflächen an die gewünschte Stelle ziehen.",
+    "moveUi": "UI verschieben",
+    "doneMoving": "Fertig",
+    "resetLayout": "Auf Standard zurücksetzen",
+    "slot": {
+      "controls": "Quelle / Sub-Dub / Werbung / Pop-out",
+      "display": "Anzeige-Schaltfläche",
+      "download": "Download-Schaltfläche"
+    },
+    "pixelTitle": "Pixelgenaue Darstellung",
+    "zoomLocked": "Die Oberfläche wird immer mit 100 % Zoom dargestellt (kein Pinch-, Strg+Scroll- oder Strg +/- Zoom), damit Text und Rahmen auf ganzen Pixeln bleiben.",
+    "forceDpr1": "1:1-Geräte-Pixel erzwingen (OS-Skalierung ignorieren)",
+    "forceDpr1Hint": "Überschreibt die DPI-Skalierung von Betriebssystem / Display. Wirksam nach einem Neustart.",
+    "restartNow": "Jetzt neu starten"
+  },
   "sidebar": {
     "back": "",
     "search": "",

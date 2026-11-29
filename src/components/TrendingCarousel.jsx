@@ -51,7 +51,6 @@ const CarouselSlot = memo(function CarouselSlot({
   const year = (item.release_date || item.first_air_date || "").slice(0, 4);
   const poster = imgUrl(item.poster_path, "w342");
 
-  const scale = isCenter ? 1 : abs === 1 ? 0.75 : 0.54;
   const opacity = isCenter ? 1 : abs === 1 ? 0.65 : 0.35;
   const tx = offset * 230;
 
@@ -80,7 +79,7 @@ const CarouselSlot = memo(function CarouselSlot({
     <div
       className={`carousel-item${isCenter ? " carousel-item--active" : ""}${animating ? " carousel-item--animating" : ""}`}
       style={{
-        transform: `translateX(${tx}px) scale(${scale})`,
+        transform: `translateX(${tx}px)`,
         opacity,
         zIndex: isCenter ? 10 : abs === 1 ? 6 : 2,
         cursor: "pointer",

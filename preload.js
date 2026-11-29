@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer, webFrame } = require("electron");
+const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("electron", {
   // Cleaned Chromium UA (no Electron/app tokens)
@@ -169,7 +169,13 @@ contextBridge.exposeInMainWorld("electron", {
   offWindowMaximize: (h) => ipcRenderer.removeListener("window-maximized", h),
   getVideoDuration: (filePath) =>
     ipcRenderer.invoke("get-video-duration", filePath),
-  setZoomFactor: (factor) => webFrame.setZoomFactor(factor),
+  // UI zoom is locked to 100% in the main process (see src/ipc/displayPrefs.js)
+  // CRT display: crop/pan inside the player webview, startup display prefs
+  setPlayerCrop: (crop) => ipcRenderer.invoke("player-crop:set", crop),
+  getPlayerCropCount: () => ipcRenderer.invoke("player-crop:count"),
+  getDisplayPrefs: () => ipcRenderer.invoke("get-display-prefs"),
+  setDisplayPrefs: (prefs) => ipcRenderer.invoke("set-display-prefs", prefs),
+  relaunchApp: () => ipcRenderer.invoke("relaunch-app"),
   // Auto-updater
   detectUpdateFormat: () => ipcRenderer.invoke("detect-update-format"),
   downloadAndInstallUpdate: (args) =>

@@ -13,6 +13,8 @@ const {
 const path = require("path");
 
 // -- RAM / performance flags ---------------------------------------------------
+// Must run before "ready": optional 1:1 device-pixel mode (CRT / SD displays)
+require("./src/ipc/displayPrefs").applyStartupSwitches();
 // Low-RAM mode is ON by default. Disable it with STREAMBERT_LOW_RAM=0.
 if (process.env.STREAMBERT_LOW_RAM === undefined) {
   process.env.STREAMBERT_LOW_RAM = "1";
@@ -45,6 +47,8 @@ const downloadsIpc = require("./src/ipc/downloads");
 const subtitlesIpc = require("./src/ipc/subtitles");
 const hianimeIpc = require("./src/ipc/hianime");
 const playerIpc = require("./src/ipc/player");
+const playerCrop = require("./src/ipc/playerCrop");
+const displayPrefs = require("./src/ipc/displayPrefs");
 const discordRpc = require("./src/ipc/discordRpc");
 
 // -- Ad/tracker block list -----------------------------------------------------
@@ -520,6 +524,9 @@ function createWindow() {
     },
   });
 
+  // Zoom is pinned to 100% so UI metrics never get scaled (pixel-aligned CRT output)
+  displayPrefs.lockZoom(mainWindow.webContents);
+
   // Force long-lived disk caching for TMDB images in the default session.
   session.defaultSession.webRequest.onHeadersReceived(
     { urls: ["*://image.tmdb.org/*"] },
@@ -563,9 +570,12 @@ function createWindow() {
         wc.once("destroyed", () => playerWcIds.delete(wc.id));
         // Per-site CSS (e.g. show only the player on KinoHub)
         siteTweaks.attach(wc);
+        // 4:3 crop / pan applied inside the embed's <video> frames
+        playerCrop.attach(wc);
       }
     } catch {}
 
+    displayPrefs.lockZoom(wc);
     installPopupHandler(wc);
     wc.on("enter-html-full-screen", () =>
       mainWindow.webContents.send("webview-enter-fullscreen"),
@@ -621,6 +631,8 @@ subtitlesIpc.register({
   saveDownloads: downloadsIpc.saveDownloads,
 });
 hianimeIpc.register();
+playerCrop.register();
+displayPrefs.register();
 playerIpc.register(getMainWindow, {
   writeSecretMigration: storageIpc.writeSecretMigration,
 });
@@ -739,6 +751,7 @@ ipcMain.handle("open-pip-window", (_, { url, title, userAgent }) => {
   // Block all popup windows from the streaming site and any nested frames
   installPopupHandler(pipWindow.webContents);
   siteTweaks.attach(pipWindow.webContents);
+  displayPrefs.lockZoom(pipWindow.webContents);
 
   // If the site uses <webview> elements (unlikely but safe), block there too
   pipWindow.webContents.on("did-attach-webview", (_, wc) => {

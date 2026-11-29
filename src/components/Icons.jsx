@@ -134,7 +134,6 @@ export const WatchedIcon = ({ size = 22 }) => (
     width={size}
     height={size}
     fill="none"
-    style={{ filter: "drop-shadow(0 0 4px rgba(72,199,116,0.7))" }}
   >
     <circle
       cx="12"
@@ -372,5 +371,22 @@ export const CastIcon = ({ size = 20 }) => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <path d="M16 15.503A5.041 5.041 0 1 0 16 5.42a5.041 5.041 0 0 0 0 10.083zm0 2.215c-6.703 0-11 3.699-11 5.5v3.363h22v-3.363c0-2.178-4.068-5.5-11-5.5z" />
+  </svg>
+);
+
+export const DisplayIcon = ({ size = 16 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <rect x="3" y="4" width="18" height="14" rx="2" />
+    <path d="M8 21h8" />
+    <path d="M12 18v3" />
   </svg>
 );

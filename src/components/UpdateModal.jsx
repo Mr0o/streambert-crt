@@ -524,7 +524,6 @@ export default function UpdateModal({
         inset: 0,
         zIndex: 6000,
         background: "rgba(0,0,0,0.78)",
-        backdropFilter: "blur(10px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -540,10 +539,9 @@ export default function UpdateModal({
           borderRadius: 14,
           width: "100%",
           maxWidth: 560,
-          maxHeight: "85vh",
+          maxHeight: "calc(100% - 72px)",
           display: "flex",
           flexDirection: "column",
-          boxShadow: "0 32px 80px rgba(0,0,0,0.7)",
           overflow: "hidden",
         }}
       >

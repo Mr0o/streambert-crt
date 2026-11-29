@@ -67,8 +67,7 @@ export default function WyzieKeyModal({ onDone, onSkip }) {
     borderRadius: 12,
     padding: "28px 32px",
     width: 440,
-    maxWidth: "90vw",
-    boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
+    maxWidth: "calc(100% - 48px)",
   };
 
   return (

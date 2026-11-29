@@ -1102,7 +1102,6 @@ const LocalFileCard = memo(function LocalFileCard({
                       borderRadius: 10,
                       padding: "10px 12px 9px",
                       width: 240,
-                      boxShadow: "0 6px 24px rgba(0,0,0,0.55)",
                       display: "flex",
                       flexDirection: "column",
                       gap: 7,

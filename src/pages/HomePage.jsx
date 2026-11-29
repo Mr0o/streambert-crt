@@ -218,7 +218,7 @@ export default function HomePage({
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            minHeight: "60vh",
+            minHeight: "calc(100vh - 280px)",
             gap: 16,
             color: "var(--text2)",
           }}

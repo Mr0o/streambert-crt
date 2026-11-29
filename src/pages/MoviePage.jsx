@@ -51,6 +51,8 @@ import TrailerModal from "../components/TrailerModal";
 import BlockedStatsModal from "../components/BlockedStatsModal";
 import { useBlockedStats } from "../utils/useBlockedStats";
 import MediaCard from "../components/MediaCard";
+import { PlayerDisplayControl } from "../components/CrtDisplayControls";
+import { usePlayerDisplay, useMovableSlot } from "../utils/useCrtDisplay";
 import {
   storage,
   STORAGE_KEYS,
@@ -129,6 +131,14 @@ export default function MoviePage({
   const sourceRef = useRef(null);
   const playerWrapRef = useRef(null);
   const webviewRef = useRef(null);
+  // CRT display: 4:3 / crop / pan for the player and movable overlay buttons
+  const crtDisplay = usePlayerDisplay({
+    webviewRef,
+    wrapRef: playerWrapRef,
+    enabled: playing,
+  });
+  const controlsSlot = useMovableSlot("controls");
+  const downloadSlot = useMovableSlot("download");
   // Always-current refs for interval callbacks, avoids stale closures without restarting the interval
   const saveProgressRef = useRef(saveProgress);
   saveProgressRef.current = saveProgress;
@@ -982,7 +992,7 @@ export default function MoviePage({
       {playing && !restricted && !isUnreleased && (
         <div className="section">
           <div
-            className={`player-wrap${playerFullscreen ? " player-wrap--fullscreen" : ""}`}
+            className={`player-wrap${playerFullscreen ? " player-wrap--fullscreen" : ""}${crtDisplay.aspectClass}`}
             ref={playerWrapRef}
           >
             {/* Universal source-loading overlay, shown instantly on every source/item switch */}
@@ -1149,8 +1159,9 @@ export default function MoviePage({
                     : "visible",
               }}
             />
-            {/* Left-side overlay button group, flex row, no fixed px offsets */}
-            <div className="player-overlay-group">
+            <PlayerDisplayControl fallback={crtDisplay.fallback} />
+            {/* Left-side overlay button group, flex row, offset via CRT layout vars */}
+            <div {...controlsSlot.props("player-overlay-group")}>
               <button
                 ref={sourceRef}
                 className="player-overlay-btn"
@@ -1275,7 +1286,7 @@ export default function MoviePage({
               </div>
             )}
             <button
-              className="player-overlay-btn"
+              {...downloadSlot.props("player-overlay-btn")}
               onClick={() =>
                 movieDownload
                   ? onGoToDownloads?.(movieDownload.id)

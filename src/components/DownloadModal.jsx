@@ -77,7 +77,6 @@ export function SubtitleBrowser({
         inset: 0,
         zIndex: 999999,
         background: "rgba(0,0,0,0.75)",
-        backdropFilter: "blur(6px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -90,11 +89,10 @@ export function SubtitleBrowser({
           border: "1px solid var(--border)",
           borderRadius: 12,
           width: 580,
-          maxWidth: "95vw",
-          maxHeight: "80vh",
+          maxWidth: "calc(100% - 32px)",
+          maxHeight: "calc(100% - 96px)",
           display: "flex",
           flexDirection: "column",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6)",
         }}
         onClick={(e) => e.stopPropagation()}
       >

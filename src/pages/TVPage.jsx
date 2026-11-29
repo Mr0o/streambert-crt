@@ -86,6 +86,8 @@ import {
 import { useSourceId } from "../utils/useSourceId";
 import { setPlayerGamepadActive } from "../utils/gamepadPlayerState";
 import HiAnimeLoader from "../components/HiAnimeLoader";
+import { PlayerDisplayControl } from "../components/CrtDisplayControls";
+import { usePlayerDisplay, useMovableSlot } from "../utils/useCrtDisplay";
 
 // ── Partial-circle progress icon (cached per pct tier) ───────────────────────
 // Uses a single SVG arc. Three instances (25/50/75)
@@ -300,14 +302,14 @@ const INJECT_SKIP_CONTROLS = `
       'display:flex',
       'align-items:center',
       'gap:7px',
-      'backdrop-filter:blur(6px)',
-      '-webkit-backdrop-filter:blur(6px)',
+      'height:36px',
+      'box-sizing:border-box',
       'transition:background 0.15s',
       'font-size:12px',
     ].join(';');
     btn.style.position = 'absolute';
     btn.style.top = '50%';
-    btn.style.transform = 'translateY(-50%)';
+    btn.style.marginTop = '-18px';
 
     if (side === 'left') {
       btn.style.left = '24px';
@@ -505,6 +507,14 @@ export default function TVPage({
   const sourceRef = useRef(null);
   const playerWrapRef = useRef(null);
   const webviewRef = useRef(null);
+  // CRT display: 4:3 / crop / pan for the player and movable overlay buttons
+  const crtDisplay = usePlayerDisplay({
+    webviewRef,
+    wrapRef: playerWrapRef,
+    enabled: playing,
+  });
+  const controlsSlot = useMovableSlot("controls");
+  const downloadSlot = useMovableSlot("download");
   // Always-current refs for interval callbacks, avoids stale closures without restarting the interval
   const saveProgressRef = useRef(saveProgress);
   saveProgressRef.current = saveProgress;
@@ -1911,7 +1921,7 @@ export default function TVPage({
                 )}
               </div>
               <div
-                className={`player-wrap${playerFullscreen ? " player-wrap--fullscreen" : ""}`}
+                className={`player-wrap${playerFullscreen ? " player-wrap--fullscreen" : ""}${crtDisplay.aspectClass}`}
                 ref={playerWrapRef}
               >
                 {/* Universal source-loading overlay, shown instantly on every source/episode switch */}
@@ -2062,7 +2072,6 @@ export default function TVPage({
                           : "flex-end",
                       background: "rgba(0,0,0,0.88)",
                       borderRadius: "inherit",
-                      backdropFilter: "blur(6px)",
                       animation: "fadeIn 0.4s ease",
                     }}
                   >
@@ -2106,7 +2115,6 @@ export default function TVPage({
                           overflow: "hidden",
                           border: "1px solid rgba(255,255,255,0.1)",
                           marginBottom: "18px",
-                          boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
                           background: "var(--surface3)",
                           display: "flex",
                           alignItems: "center",
@@ -2265,8 +2273,9 @@ export default function TVPage({
                   }}
                   tabIndex={-1}
                 />
-                {/* Left-side overlay button group, flex row, no fixed px offsets */}
-                <div className="player-overlay-group">
+                <PlayerDisplayControl fallback={crtDisplay.fallback} />
+                {/* Left-side overlay button group, flex row, offset via CRT layout vars */}
+                <div {...controlsSlot.props("player-overlay-group")}>
                   <button
                     ref={sourceRef}
                     className="player-overlay-btn"
@@ -2402,7 +2411,7 @@ export default function TVPage({
                   </div>
                 )}
                 <button
-                  className="player-overlay-btn"
+                  {...downloadSlot.props("player-overlay-btn")}
                   onClick={() =>
                     currentEpDownload
                       ? onGoToDownloads?.(currentEpDownload.id)
@@ -2452,8 +2461,8 @@ export default function TVPage({
                     onClick={handleManualSkip}
                     style={{
                       position: "absolute",
-                      bottom: 24,
-                      right: 24,
+                      bottom: "calc(24px + var(--crt-edge-b, 0px))",
+                      right: "calc(24px + var(--crt-edge-r, 0px))",
                       zIndex: 50,
                       display: "flex",
                       flexDirection: "column",
@@ -2465,8 +2474,6 @@ export default function TVPage({
                       color: "white",
                       cursor: "pointer",
                       padding: "9px 18px",
-                      backdropFilter: "blur(6px)",
-                      WebkitBackdropFilter: "blur(6px)",
                       transition: "background 0.15s, border-color 0.15s",
                       fontFamily: "var(--font-body)",
                       animation: "slideDown 0.2s ease",

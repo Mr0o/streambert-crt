@@ -104,6 +104,8 @@ export const STORAGE_KEYS = {
   DISCORD_RPC_SHOW_BUTTON: "discordRpcShowButton",
   // Controller / gamepad navigation
   GAMEPAD_ENABLED: "gamepadEnabled",
+  // CRT display: aspect ratio, crop/zoom/pan, overscan margins, UI positions
+  CRT_DISPLAY: "crtDisplay",
 };
 
 export const getApiKey = () => storage.get(STORAGE_KEYS.API_KEY);
